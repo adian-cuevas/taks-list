@@ -1,0 +1,8 @@
+{
+  "label": "Configuracion de Servidor Casero",
+  "position": 2,
+  "link": {
+    "type": "generated-index",
+    "description": "Proceso completo de configuracion, desde la descarga e instalacion de un sistema ligero, hasta la personalizacion del OS para que pueda utilizarse como nuestro servidor de aplicaciones o vps"
+  }
+}

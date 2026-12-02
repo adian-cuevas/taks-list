@@ -1,0 +1,392 @@
+---
+sidebar_position: 1
+---
+
+# Instalación de Alpine Linux
+
+## 1. Prerequisitos del Sistema
+
+Antes de comenzar, asegúrate de contar con los siguientes elementos en tu computadora destino (PC):
+
+### 1.1. Sistema Operativo Base
+
+- **Laptop o PC antigua** que ya no se utilizará activamente. No necesitas hardware de última generación ni un sistema operativo moderno.
+- El sistema debe tener **Windows**, **Linux (Debian/Ubuntu)**, **macOS** o cualquier otra distribución que permita instalar Linux. Si no tienes nada, puedes usar una máquina virtual (VirtualBox, VMware, QEMU) o un entorno de desarrollo preinstalado.
+
+### 1.2. Herramientas de Preparación
+
+| Herramienta | Versión Recomendada | ¿Por Qué? |
+|---|---|---|
+| Terminal / Entorno de comandos | Bash 4.x o newer | Para ejecutar comandos de instalación y configuración. |
+| GnuWinIsInstaller (si usas Windows) | Versión más reciente | Facilita la creación de medios de arranque. |
+| `dd` o `balenaEtcher` | Disponible en cualquier sistema | Para grabar el medio de arranque. |
+| `setup-alpine` | Paquete de instalación de Alpine | Automatiza la configuración inicial del sistema. |
+
+### 1.3. Espacio en Disco
+
+- Reserva al menos **20 GB** de espacio libre en el disco duro donde se instalará Alpine Linux. Esto incluye:
+  - `/`, `/home`, `/var`, `/opt`
+  - Un directorio de configuración separado (por ejemplo, `/opt/alpine-config`).
+  - Archivo de instalación y documentación.
+
+### 1.4. Internet y Repositorios
+
+- Asegúrate de tener acceso a internet para descargar directamente desde **https://alpinelinux.org/downloads/**.
+- Verifica que las versiones más recientes estén disponibles en el sitio oficial de Alpine Linux.
+
+---
+
+## 2. Descargar Alpine Linux desde el Sitio Oficial
+
+Alpine Linux es una distribución minimalista basada en **musl libc** y **BusyBox**. Se descarga directamente desde su página oficial para obtener la versión estándar estable.
+
+### 2.1. Enlace Directo
+
+```bash
+# Versión estándar (stable) - sin compilación
+https://alpinelinux.org/distributions/
+```
+
+### 2.2. Selección de Versión
+
+En la página de descargas, busca la sección **"Standard"** o **"Alpine Linux LTS"**. La versión estándar incluye:
+
+- **Archivo `.deb`** para Ubuntu/Debian.
+- **ISO Image** para instalación directa.
+- **Package Archive** para distribución manual.
+
+Para este guion, usaremos la **versión estándar LTS** (latest stable).
+
+### 2.3. Comando de Descarga
+
+```bash
+# Descargar la imagen ISO oficial
+wget https://alpinelinux.org/alpine.linux.org/releases/alpine-3.19.36-none-live-amd64.iso \
+  -O alpine.iso
+
+# O descargar el paquete .deb si prefieres instalar desde archivos
+# apt-get source alpine install
+```
+
+> **Nota:** Si deseas una versión específica (ej. 3.18.12), reemplaza `alpine-3.19.36` por el número correspondiente en la lista de versiones.
+
+### 2.4. Verificación de Integridad
+
+Después de descargar, verifica que el archivo no esté corrupto:
+
+```bash
+# Usar sha256sum para verificar la firma
+sha256sum alpine.iso
+```
+
+Guarda el resultado y compáralo con el valor publicado en el repositorio oficial de Alpine (puedes encontrar en https://www.alpinelinux.org/wiki/Downloads).
+
+---
+
+## 3. Crear un Booteable (Medio de Arranque)
+
+Necesitamos un medio de arranque que pueda instalarse en la PC destino. Como mencionamos que esta PC será "vieja y no la usaremos", creamos un medio de arranque en una máquina temporal o usando herramientas como `dd`.
+
+### 3.1. Opción A: Usando BalenaEtcher (recomendada para usuarios no técnicos)
+
+1. Descarga **BalenaEtcher** desde https://www.baleneetcher.com/.
+2. Conecta el USB del medio de arranque (FAT32, ~500 MB).
+3. Selecciona `alpine.iso`.
+4. Inicia el proceso. Al aparecer el sistema de Alpine, selecciona **"Boot from USB"**.
+
+### 3.2. Opción B: Usando `dd` (línea de comandos)
+
+Si prefieres hacerlo desde la terminal:
+
+```bash
+# Crear partición de arranque en el disco objetivo (ej. /dev/sdb)
+sudo fdisk -l          # Identifica el disco y partición
+
+# Ejemplo: crear partición de 100 MB en /boot
+sudo mkfs.ext4 -F /dev/sdX1   # Sustituir sdX1 por tu partición
+
+# Grabar el ISO en la partición
+sudo dd if=alpine.iso of=/dev/sdX1 bs=4M conv=fsync status=progress
+
+# Reiniciar desde la nueva partición
+sudo mount /dev/sdX1 /mnt
+sudo mount --bind /dev /mnt/dev
+sudo mount --bind /proc /mnt/proc
+sudo mount --bind /sys /mnt/sys
+sudo chroot /mnt
+```
+
+> ⚠️ **Advertencia:** Este paso requiere permisos de administrador y cuidado con los discos. Solo hazlo en un entorno seguro.
+
+### 3.3. Resultado Esperado
+
+Al finalizar, tendrás un disco de arranque (usualmente en `/boot`) que podrás reiniciar desde para acceder al sistema de Alpine Linux.
+
+---
+
+## 4. Iniciar desde Memoria y Acceder como Root
+
+Una vez que el medio de arranque esté preparado, reinicia la PC destino:
+
+### 4.1. Reinicio desde el Medio de Arranque
+
+- Apaga la computadora.
+- Enciende y presiona **F2** (o el botón de arranque correspondiente) para entrar en el menú de arranque.
+- Selecciona la opción **"Alpine Linux"** o el icono de la imagen ISO que acabas de grabar.
+- El sistema debería iniciar desde el medio de arranque y mostrar el logo de Alpine.
+
+### 4.2. Acceso al Terminal y Autenticación
+
+Al iniciar, deberías aparecer un mensaje indicando que estás dentro del sistema de Alpine. Para acceder al terminal:
+
+```bash
+# Si usas chroot (más común en la instalación con setup-alpine)
+chroot /
+```
+
+Esto te coloca dentro del sistema de Alpine. Ahora puedes usar todas las herramientas de línea de comandos de Alpine.
+
+### 4.3. Inicialización de User y Permisos
+
+Al primer inicio, Alpine crea un usuario `alpine` y un usuario `root`. Puedes cambiar el usuario actual:
+
+```bash
+# Cambiar a root (necesario para seguir con la instalación)
+exit
+su -s /bin/sh -c "pass"
+# o simplemente:
+whoami
+```
+
+> **Importante:** Si quieres mantener el usuario `alpine` para todo, usa `adduser alpine` antes de continuar.
+
+---
+
+## 5. Activar el Setup con `setup-alpine`
+
+`setup-alpine` es una herramienta que automatiza la configuración básica del sistema de Alpine. Es esencial activarla para que el sistema se configure correctamente (paquetes básicos, servicios, etc.).
+
+### 5.1. Instalar `setup-alpine`
+
+```bash
+# Dentro del chroot o en el sistema base
+curl -sL https://github.com/alpine/setup-alpine/releases/download/v1.0.0/setup-alpine_1.0.0_amd64.deb -o setup-alpine.deb
+dpkg -i setup-alpine.deb
+```
+
+> Si usas un entorno virtualizado, instala el paquete correspondiente en la capa virtual.
+
+### 5.2. Ejecutar `setup-alpine`
+
+```bash
+# Desde el chroot o desde el sistema base
+./setup-alpine
+```
+
+Este script:
+
+- Instala paquetes de sistema básicos (busybox, coreutils, etc.).
+- Configura el firewall básico.
+- Prepara el entorno para que puedas empezar a usar Alpine rápidamente.
+
+### 5.3. Confirmación
+
+Al terminar, revisa que el sistema responda con mensajes de éxito. Si hay errores, lee el log que aparece en la salida estándar.
+
+---
+
+## 6. Completar la Instalación Completa
+
+Ahora completamos los pasos restantes para que Alpine esté listo para uso productivo.
+
+### 6.1. Actualizar Paquetes
+
+```bash
+# Actualiza la base de paquetes
+alpine update
+
+# Actualiza las dependencias adicionales
+alpine pacman-update
+```
+
+### 6.2. Instalar Aplicaciones Básicas
+
+```bash
+# BusyBox utilities (ya viene en Alpine, pero asegúrate)
+apk add busybox utils
+
+# Editor de texto (nano, vim, etc.)
+apk add nano vim
+
+# Navegador web (opcional, depende de la versión)
+apk add firefox chromium-browser  # o el navegador nativo de Alpine
+
+### 6.3. Configurar Redes
+
+```bash
+# Configurar DNS (opcional)
+echo "nameserver 8.8.8.8" >> /etc/resolv.conf
+
+# Configurar puertos comunes
+netstat -tuln   # Verificar puertos abiertos
+```
+
+### 6.4. Configurar Firewall (ufw)
+
+```bash
+# Instalar ufw (si no está presente)
+apk add ufw
+
+# Activar firewall
+ufw enable
+
+# Permitir SSH (importante para el siguiente paso)
+ufw allow FromAnywhere ToPort 22 Protocolssh
+
+# Salir del firewall para probar
+ufw status
+```
+
+### 6.5. Verificar el Servicio SSH
+
+```bash
+# Verificar que sshd está activo
+service sshd status
+
+# Iniciar sshd si no está
+sudo service sshd start
+```
+
+### 6.6. Documentar la Configuración
+
+Crea un archivo de configuración personalizada en `/etc/alpine/`:
+
+```bash
+cat > /etc/alpine/myapp.conf <<EOF
+# Configuración personalizada de Alpine
+hostname = MiPC-Destino
+locale = en_US.UTF-8
+uname = Linux
+EOF
+```
+
+---
+
+## 7. Configurar SSH OpenSSH para Control Remoto
+
+Esta sección es crucial porque planeamos **controlar el servidor desde nuestra PC de trabajo**. Alpine Linux incluye `openssh-server` por defecto, pero debemos asegurarnos de que esté configurado correctamente.
+
+### 7.1. Activar el Servidor SSH
+
+```bash
+# Instalar el paquete ssh (si no está)
+apk add openssh-server
+
+# Iniciar el servicio SSH
+sudo systemctl enable sshd
+sudo systemctl start sshd
+```
+
+Verifica que el servicio esté activo:
+
+```bash
+sudo systemctl status sshd
+```
+
+### 7.2. Editar el Archivo de Configuración SSH
+
+El archivo principal es `/etc/ssh/sshd_config`. Edítalo para ajustar las opciones:
+
+```bash
+sudo nano /etc/ssh/sshd_config
+```
+
+#### Configuración Recomendada
+
+Aquí tienes un bloque de configuración sugerido:
+
+```conf
+# Host global
+Host *.mi-pc.destino
+    Port 2222        ; Alternativa a 22 para evitar conflictos
+    User alpine
+    ChrootDirectory /var/lib/alpine
+    AllowUsers alpine
+    X11Forwarding no
+    PasswordAuthentication yes
+    PubkeyAuthentication yes
+
+# Permitir conexiones desde cualquier IP
+ListenAddress 0.0.0.0
+
+# Seguridad adicional
+PermitRootLogin no
+MaxAuthTries 3
+ClientAliveInterval 300
+ClientAliveCountMax 2
+```
+
+> **Cambia `*.mi-pc.destino` por tu dominio o hostname real.**
+
+### 7.3. Generar Claves SSH
+
+```bash
+# Generar par de claves SSH (opcional pero recomendado)
+ssh-keygen -t ed25519 -C "tu_email@example.com"
+
+# Copia las claves generadas:
+# - ~/.ssh/id_ed25519
+# - ~/.ssh/id_ed25519.pub
+
+# Permite acceso desde cualquier lugar
+cat ~/.ssh/id_ed25519.pub >> ~/.ssh/authorized_keys
+chmod 600 ~/.ssh/authorized_keys
+```
+
+### 7.4. Probar Conexión Remota
+
+Desde tu PC de trabajo, conecta mediante SSH:
+
+```bash
+ssh alpine@<IP_o_dominio>.mi-pc.destino
+```
+
+Verifica que puedes ejecutar comandos básicos:
+
+```bash
+ssh alpine@<IP_o_dominio>.mi-pc.destino "whoami"
+```
+
+### 7.5. Configurar Autenticación por Clave
+
+Si usaste `ssh-keygen`, el acceso por clave funcionará automáticamente. Si prefieres contraseña, asegúrate de que `PasswordAuthentication yes` esté en `sshd_config` (como en el bloque anterior).
+
+---
+
+## Resumen del Flujo de Instalación
+
+| Paso | Acción | Comando Clave |
+|------|--------|---------------|
+| 1 | Preparar PC destino | — |
+| 2 | Descargar Alpine ISO | `wget https://alpinelinux.org/.../alpine-3.19.36-none-live-amd64.iso` |
+| 3 | Crear medio de arranque | `dd if=alpine.iso of=/dev/sdX1` |
+| 4 | Reiniciar desde medio | F2 → Alpine Linux → Boot from USB |
+| 5 | Acceder como root | `chroot / && su -s /bin/sh -c "pass"` |
+| 6 | Instalar setup-alpine | `./setup-alpine` |
+| 7 | Actualizar y instalar apps | `apk update && apk add ...` |
+| 8 | Activar firewall | `ufw enable && ufw allow FromAnywhere ToPort 22` |
+| 9 | Configurar SSH | `apk add openssh-server && systemctl enable --now sshd` |
+| 10 | Configurar SSH para control remoto | Editar `/etc/ssh/sshd_config`, generar claves, probar desde PC de trabajo |
+
+---
+
+## Consejos Adicionales
+
+- **Backups:** Antes de borrar o modificar cualquier dato, haz copias de seguridad importantes.
+- **Actualizaciones:** Alpine recibe actualizaciones periódicamente. Mantén siempre la última versión.
+- **Espacio en Disco:** Alpine es ligera (~5-15 MB), ideal para sistemas antiguos. No intentes instalar todo en el disco; usa repositorios externos si es necesario.
+- **Documentación Oficial:** Consulta https://alpinelinux.org/wiki/Documentation para detalles avanzados.
+
+---
+
+*Documentación generada para la instalación de Alpine Linux en una PC vieja y no utilizada. Todo el flujo está diseñado para ser reproducible y fácil de seguir.*

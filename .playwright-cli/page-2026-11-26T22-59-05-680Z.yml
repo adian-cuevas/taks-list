@@ -1,0 +1,57 @@
+- generic [ref=f1e2]:
+    - generic [ref=f1e3]:
+        - banner [ref=f1e4]:
+            - generic [ref=f1e5]:
+                - link "Task List" [ref=f1e6] [cursor=pointer]:
+                    - /url: /
+                - navigation "Navegación principal" [ref=f1e12]:
+                    - link "Mis tareas" [ref=f1e13] [cursor=pointer]:
+                        - /url: /tasks
+                    - link "Nueva tarea" [active] [ref=f1e15] [cursor=pointer]:
+                        - /url: /tasks/new
+        - main [ref=f1e17]:
+            - generic [ref=f1e215]:
+                - link "Volver a tareas" [ref=f1e216] [cursor=pointer]:
+                    - /url: /tasks
+                - generic [ref=f1e217]:
+                    - heading "Nueva tarea" [level=1] [ref=f1e218]
+                    - paragraph [ref=f1e219]: Completa los datos para registrar una nueva tarea.
+                - generic [ref=f1e220]:
+                    - generic [ref=f1e221]:
+                        - generic [ref=f1e222]: Información de la tarea
+                        - generic [ref=f1e223]: Los campos marcados como obligatorios deben completarse.
+                    - generic [ref=f1e225]:
+                        - generic [ref=f1e226]:
+                            - text: Título
+                            - textbox "Título" [ref=f1e227]:
+                                - /placeholder: Ej. Preparar documentación
+                        - generic [ref=f1e228]:
+                            - text: Descripción
+                            - textbox "Descripción" [ref=f1e229]:
+                                - /placeholder: Describe los detalles de la tarea...
+                        - generic [ref=f1e230]:
+                            - generic [ref=f1e231]:
+                                - text: Estado
+                                - combobox [ref=f1e232]:
+                                    - generic [ref=f1e233]: todo
+                                    - img [aria-hidden]: ▼
+                                - textbox [aria-hidden] [ref=f1e234]: todo
+                            - generic [ref=f1e235]:
+                                - text: Prioridad
+                                - combobox [ref=f1e236]:
+                                    - generic [ref=f1e237]: medium
+                                    - img [aria-hidden]: ▼
+                                - textbox [aria-hidden] [ref=f1e238]: medium
+                        - generic [ref=f1e239]:
+                            - text: Fecha límite
+                            - textbox "Fecha límite" [ref=f1e241]
+                        - generic [ref=f1e242]:
+                            - link "Cancelar" [ref=f1e243] [cursor=pointer]:
+                                - /url: /tasks
+                            - button "Crear tarea" [ref=f1e244]
+        - generic:
+            - contentinfo:
+                - button "Open TanStack Router Devtools" [ref=f1e42] [cursor=pointer]:
+                    - generic [ref=f1e114]: "-"
+                    - generic [ref=f1e115]: TanStack Router
+    - button "Open Tanstack query devtools" [ref=f1e166] [cursor=pointer]

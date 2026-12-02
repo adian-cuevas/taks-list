@@ -1,0 +1,69 @@
+- generic [ref=f2e1]:
+    - generic [aria-hidden] [ref=f2e2]:
+        - generic [ref=f2e3]:
+            - banner [ref=f2e4]:
+                - generic [ref=f2e5]:
+                    - link [ref=f2e328] [cursor=pointer]:
+                        - /url: /
+                        - generic [ref=f2e11]: Task List
+                    - navigation [ref=f2e329]:
+                        - link [ref=f2e330] [cursor=pointer]:
+                            - /url: /tasks
+                            - generic [ref=f2e14]: Mis tareas
+                        - link [ref=f2e331] [cursor=pointer]:
+                            - /url: /tasks/new
+                            - generic [ref=f2e16]: Nueva tarea
+            - main [ref=f2e17]:
+                - generic [ref=f2e265]:
+                    - generic [ref=f2e266]:
+                        - generic [ref=f2e267]:
+                            - link [ref=f2e332] [cursor=pointer]:
+                                - /url: /tasks
+                                - text: Volver a mis tareas
+                            - generic [ref=f2e269]:
+                                - heading [level=1] [ref=f2e333]: Detalle de tarea
+                                - paragraph [ref=f2e271]: Consulta y administra la información de esta tarea.
+                        - generic [ref=f2e272]:
+                            - button [ref=f2e334]: Editar tarea
+                            - button [ref=f2e335]: Eliminar
+                    - generic [ref=f2e276]:
+                        - generic [ref=f2e277]:
+                            - generic [ref=f2e278]: Pendiente
+                            - generic [ref=f2e279]: Media
+                        - generic [ref=f2e280]: Preparar documentación
+                        - generic [ref=f2e281]: Esta tarea no tiene una descripción.
+                    - generic [ref=f2e282]:
+                        - generic [ref=f2e283]:
+                            - generic [ref=f2e284]: Fecha límite
+                            - paragraph [ref=f2e290]: Sin fecha límite
+                        - generic [ref=f2e291]:
+                            - generic [ref=f2e292]: Última actualización
+                            - paragraph [ref=f2e299]: 26 nov 2026, 18:01
+                    - generic [ref=f2e300]:
+                        - generic [ref=f2e301]:
+                            - generic [ref=f2e302]: Información adicional
+                            - generic [ref=f2e303]: Datos de seguimiento y registro de la tarea.
+                        - generic [ref=f2e304]:
+                            - generic [ref=f2e309]:
+                                - paragraph [ref=f2e310]: Fecha de creación
+                                - paragraph [ref=f2e311]: 26 nov 2026, 18:01
+                            - generic [ref=f2e316]:
+                                - paragraph [ref=f2e317]: Identificador
+                                - paragraph [ref=f2e318]: 01a21a17-7543-7a3d-88ad-bf852df6cfad
+                            - generic [ref=f2e325]:
+                                - paragraph [ref=f2e326]: Versión
+                                - paragraph [ref=f2e327]: "1"
+            - button [ref=f2e336] [cursor=pointer]:
+                - generic [ref=f2e164]: "-"
+                - generic [ref=f2e165]: TanStack Router
+        - button [ref=f2e337] [cursor=pointer]
+    - alertdialog "¿Eliminar esta tarea?" [ref=f2e341]:
+        - generic [ref=f2e342]:
+            - heading "¿Eliminar esta tarea?" [level=2] [ref=f2e343]
+            - paragraph [ref=f2e344]:
+                - text: Estás a punto de eliminar la tarea
+                - strong [ref=f2e345]: Preparar documentación
+                - text: . Esta acción es permanente y no se puede deshacer.
+        - generic [ref=f2e346]:
+            - button "Cancelar" [active] [ref=f2e347]
+            - button "Sí, eliminar tarea" [ref=f2e348]

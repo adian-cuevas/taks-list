@@ -1,0 +1,63 @@
+- generic [ref=f1e2]:
+    - generic [ref=f1e3]:
+        - banner [ref=f1e4]:
+            - generic [ref=f1e5]:
+                - link "Task List" [ref=f1e6] [cursor=pointer]:
+                    - /url: /
+                - navigation "Navegación principal" [ref=f1e12]:
+                    - link "Mis tareas" [ref=f1e13] [cursor=pointer]:
+                        - /url: /tasks
+                    - link "Nueva tarea" [ref=f1e15] [cursor=pointer]:
+                        - /url: /tasks/new
+        - main [ref=f1e17]:
+            - generic [ref=f1e308]:
+                - generic [ref=f1e309]:
+                    - button "Volver al detalle" [ref=f1e310]
+                    - heading "Editar tarea" [level=1] [ref=f1e311]
+                    - paragraph [ref=f1e312]: Modifica los campos que necesites y guarda los cambios.
+                - generic [ref=f1e313]:
+                    - generic [ref=f1e314]:
+                        - generic [ref=f1e315]: Información de la tarea
+                        - generic [ref=f1e316]: Los cambios se guardarán en el servidor.
+                    - generic [ref=f1e318]:
+                        - generic [ref=f1e319]:
+                            - text: Título
+                            - textbox "Título" [ref=f1e320]: Preparar documentación
+                            - paragraph [ref=f1e321]: Máximo 200 caracteres.
+                        - generic [ref=f1e322]:
+                            - text: Descripción
+                            - textbox "Descripción" [ref=f1e323]: Describe los detalles de la tarea...
+                            - paragraph [ref=f1e324]: Máximo 2000 caracteres.
+                        - generic [ref=f1e325]:
+                            - generic [ref=f1e326]:
+                                - text: Prioridad
+                                - combobox "Prioridad" [expanded] [ref=f1e327]:
+                                    - generic [ref=f1e328]: medium
+                                    - img [aria-hidden]: ▼
+                                - listbox [ref=f1e342]:
+                                    - option "Baja" [ref=f1e343]
+                                    - option "Media" [active] [selected] [ref=f1e345]
+                                    - option "Alta" [ref=f1e347]
+                                - textbox [aria-hidden] [ref=f1e329]: medium
+                            - generic [ref=f1e330]:
+                                - text: Estado
+                                - combobox "Estado" [expanded] [ref=f1e331]:
+                                    - generic [ref=f1e332]: todo
+                                    - img [aria-hidden]: ▼
+                                - listbox [ref=f1e354]:
+                                    - option "Pendiente" [selected] [ref=f1e355]
+                                    - option "En progreso" [ref=f1e357]
+                                    - option "Completada" [ref=f1e359]
+                                - textbox [aria-hidden] [ref=f1e333]: todo
+                        - generic [ref=f1e334]:
+                            - text: Fecha límite
+                            - textbox "Fecha límite" [ref=f1e335]
+                        - generic [ref=f1e336]:
+                            - button "Cancelar" [ref=f1e337]
+                            - button "Guardar cambios" [ref=f1e338]
+        - generic:
+            - contentinfo:
+                - button "Open TanStack Router Devtools" [ref=f1e42] [cursor=pointer]:
+                    - generic [ref=f1e114]: "-"
+                    - generic [ref=f1e115]: TanStack Router
+    - button "Open Tanstack query devtools" [ref=f1e166] [cursor=pointer]

@@ -1,0 +1,56 @@
+- generic [ref=f3e2]:
+    - generic [ref=f3e3]:
+        - banner [ref=f3e4]:
+            - generic [ref=f3e5]:
+                - link "Task List" [ref=f3e6] [cursor=pointer]:
+                    - /url: /
+                - navigation "Navegación principal" [ref=f3e12]:
+                    - link "Mis tareas" [ref=f3e13] [cursor=pointer]:
+                        - /url: /tasks
+                    - link "Nueva tarea" [ref=f3e15] [cursor=pointer]:
+                        - /url: /tasks/new
+        - main [ref=f3e17]:
+            - generic [ref=f3e225]:
+                - generic [ref=f3e226]:
+                    - generic [ref=f3e227]:
+                        - link "Volver a mis tareas" [ref=f3e228] [cursor=pointer]:
+                            - /url: /tasks
+                        - generic [ref=f3e229]:
+                            - heading "Detalle de tarea" [level=1] [ref=f3e230]
+                            - paragraph [ref=f3e231]: Consulta y administra la información de esta tarea.
+                    - generic [ref=f3e232]:
+                        - button "Editar tarea" [ref=f3e233]
+                        - button "Eliminar" [ref=f3e234]
+                - generic [ref=f3e236]:
+                    - generic [ref=f3e237]:
+                        - generic [ref=f3e238]: Pendiente
+                        - generic [ref=f3e239]: Media
+                    - generic [ref=f3e240]: Preparar documentación
+                    - generic [ref=f3e241]: Esta tarea no tiene una descripción.
+                - generic [ref=f3e242]:
+                    - generic [ref=f3e243]:
+                        - generic [ref=f3e244]: Fecha límite
+                        - paragraph [ref=f3e250]: Sin fecha límite
+                    - generic [ref=f3e251]:
+                        - generic [ref=f3e252]: Última actualización
+                        - paragraph [ref=f3e259]: 26 nov 2026, 18:01
+                - generic [ref=f3e260]:
+                    - generic [ref=f3e261]:
+                        - generic [ref=f3e262]: Información adicional
+                        - generic [ref=f3e263]: Datos de seguimiento y registro de la tarea.
+                    - generic [ref=f3e264]:
+                        - generic [ref=f3e269]:
+                            - paragraph [ref=f3e270]: Fecha de creación
+                            - paragraph [ref=f3e271]: 26 nov 2026, 18:01
+                        - generic [ref=f3e276]:
+                            - paragraph [ref=f3e277]: Identificador
+                            - paragraph [ref=f3e278]: 01a21a17-7543-7a3d-88ad-bf852df6cfad
+                        - generic [ref=f3e285]:
+                            - paragraph [ref=f3e286]: Versión
+                            - paragraph [ref=f3e287]: "1"
+        - generic:
+            - contentinfo:
+                - button "Open TanStack Router Devtools" [ref=f3e52] [cursor=pointer]:
+                    - generic [ref=f3e124]: "-"
+                    - generic [ref=f3e125]: TanStack Router
+    - button "Open Tanstack query devtools" [ref=f3e176] [cursor=pointer]
